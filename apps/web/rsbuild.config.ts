@@ -8,7 +8,7 @@ export default defineConfig({
     pluginModuleFederation({
       name: 'host',
       remotes: {
-        qualityApp: 'qualityApp@http://localhost:8004/remoteEntry.js',
+        $qualityApp: '$qualityApp@http://localhost:9001/remoteEntry.js',
       },
       shared: {
         react: {
