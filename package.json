@@ -1,0 +1,27 @@
+{
+  "name": "agent-platform",
+  "version": "1.0.0",
+  "description": "AI-written agent platform with monorepo architecture",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web-app dev",
+    "dev:gateway": "pnpm --filter gateway-service dev",
+    "dev:quality": "pnpm --filter quality-app dev"
+  },
+  "keywords": [
+    "ai",
+    "monorepo",
+    "pnpm",
+    "umi",
+    "antd",
+    "bun",
+    "elysia"
+  ],
+  "author": "AI Generated",
+  "license": "ISC",
+  "packageManager": "pnpm@10.29.3",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "rules": {
+    "module-dependencies": {
+      "pnpm-workspace": true,
+      "shared-module-usage": "workspace:*",
+      "dependency-management": "pnpm"
+    },
+    "code-quality": {
+      "eslint": true,
+      "prettier": true,
+      "typescript": true,
+      "code-style": "standard",
+      "lint-on-commit": true
+    },
+    "security": {
+      "dependency-check": true,
+      "code-scan": true,
+      "secrets-management": true,
+      "input-validation": true
+    },
+    "ai-guidelines": {
+      "prompt-engineering": true,
+      "model-selection": true,
+      "output-quality": true,
+      "code-generation": true,
+      "business-logic-management": true
+    },
+    "build-and-deployment": {
+      "ci-cd": true,
+      "environment-variables": true,
+      "build-optimization": true
+    }
+  },
+  "presets": [
+    "default"
+  ],
+  "rule-files": [
+    ".trae/rules/project_rules.md",
+    ".trae/rules/module_dependencies_rules.md",
+    ".trae/rules/business_logic_rules.md"
+  ],
+  "guidelines": {
+    "module-dependencies": {
+      "description": "All modules should use pnpm workspace for dependency management",
+      "rules": [
+        "Use 'workspace:*' for internal module dependencies",
+        "Avoid file path aliases for internal modules",
+        "Always build shared modules before using them"
+      ]
+    },
+    "business-logic": {
+      "description": "Business logic should be stored and managed centrally",
+      "rules": [
+        "Store business logic in the shared module",
+        "Initialize business logic on application startup",
+        "Update business logic through the admin interface"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "gateway-service",
+  "version": "1.0.0",
+  "description": "Web Gateway Service using Bun + Elysia",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outdir=dist",
+    "start": "bun run dist/index.js"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.49",
+    "elysia": "latest",
+    "shared-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "bun-types": "latest"
+  }
+}
