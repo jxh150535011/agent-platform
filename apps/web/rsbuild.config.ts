@@ -9,6 +9,7 @@ export default defineConfig({
       name: 'host',
       remotes: {
         $qualityApp: '$qualityApp@http://localhost:9001/remoteEntry.js',
+        $devopsApp: '$devopsApp@http://localhost:9002/remoteEntry.js',
       },
       shared: {
         react: {
@@ -16,6 +17,10 @@ export default defineConfig({
           eager: true,
         },
         'react-dom': {
+          singleton: true,
+          eager: true,
+        },
+        'react-router-dom': {
           singleton: true,
           eager: true,
         },

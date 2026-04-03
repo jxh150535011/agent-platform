@@ -8,79 +8,7 @@ importers:
 
   .: {}
 
-  apps/bff:
-    dependencies:
-      '@sinclair/typebox':
-        specifier: ^0.34.49
-        version: 0.34.49
-      elysia:
-        specifier: latest
-        version: 1.4.28(@sinclair/typebox@0.34.49)(exact-mirror@0.2.7(@sinclair/typebox@0.34.49))(file-type@22.0.0)(openapi-types@12.1.3)(typescript@5.9.3)
-    devDependencies:
-      bun-types:
-        specifier: latest
-        version: 1.3.11
-
-  apps/gateway-service:
-    dependencies:
-      '@sinclair/typebox':
-        specifier: ^0.34.49
-        version: 0.34.49
-      elysia:
-        specifier: latest
-        version: 1.4.28(@sinclair/typebox@0.34.49)(exact-mirror@0.2.7(@sinclair/typebox@0.34.49))(file-type@22.0.0)(openapi-types@12.1.3)(typescript@5.9.3)
-      shared-utils:
-        specifier: workspace:*
-        version: link:../../packages/shared-utils
-    devDependencies:
-      bun-types:
-        specifier: latest
-        version: 1.3.11
-
-  apps/quality:
-    dependencies:
-      '@ant-design/icons':
-        specifier: ^6.1.1
-        version: 6.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@module-federation/enhanced':
-        specifier: ^2.3.1
-        version: 2.3.1(@rspack/core@2.0.0-beta.9(@module-federation/runtime-tools@2.3.1)(@swc/helpers@0.5.20))(node-fetch@2.7.0(encoding@0.1.13))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.105.4)
-      '@module-federation/rsbuild-plugin':
-        specifier: ^2.3.1
-        version: 2.3.1(@rsbuild/core@1.7.5)(@rspack/core@2.0.0-beta.9(@module-federation/runtime-tools@2.3.1)(@swc/helpers@0.5.20))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.105.4)
-      antd:
-        specifier: ^5.0.0
-        version: 5.29.3(date-fns@2.30.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react:
-        specifier: ^18.2.0
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.2.0
-        version: 18.3.1(react@18.3.1)
-      react-router-dom:
-        specifier: ^6.20.0
-        version: 6.30.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      shared-utils:
-        specifier: workspace:*
-        version: link:../../packages/shared
-    devDependencies:
-      '@rsbuild/core':
-        specifier: 1.7.5
-        version: 1.7.5
-      '@rsbuild/plugin-react':
-        specifier: 1.0.0
-        version: 1.0.0(type-fest@0.21.3)(webpack@5.105.4)
-      '@types/react':
-        specifier: ^18.2.43
-        version: 18.3.28
-      '@types/react-dom':
-        specifier: ^18.2.17
-        version: 18.3.7(@types/react@18.3.28)
-      typescript:
-        specifier: ^5.2.2
-        version: 5.9.3
-
-  apps/quality-app:
+  apps/devops-app:
     dependencies:
       '@ant-design/icons':
         specifier: ^6.1.1
@@ -126,11 +54,30 @@ importers:
         specifier: ^5.2.2
         version: 5.9.3
 
-  apps/web:
+  apps/gateway-service:
+    dependencies:
+      '@sinclair/typebox':
+        specifier: ^0.34.49
+        version: 0.34.49
+      elysia:
+        specifier: latest
+        version: 1.4.28(@sinclair/typebox@0.34.49)(exact-mirror@0.2.7(@sinclair/typebox@0.34.49))(file-type@22.0.0)(openapi-types@12.1.3)(typescript@5.9.3)
+      shared-utils:
+        specifier: workspace:*
+        version: link:../../packages/shared-utils
+    devDependencies:
+      bun-types:
+        specifier: latest
+        version: 1.3.11
+
+  apps/quality-app:
     dependencies:
       '@ant-design/icons':
         specifier: ^6.1.1
         version: 6.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@antv/g2':
+        specifier: ^5.4.8
+        version: 5.4.8
       '@module-federation/enhanced':
         specifier: ^2.3.1
         version: 2.3.1(@rspack/core@2.0.0-beta.9(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(@swc/helpers@0.5.20))(node-fetch@2.7.0(encoding@0.1.13))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.105.4)
@@ -159,9 +106,6 @@ importers:
       '@rsbuild/plugin-react':
         specifier: 1.0.0
         version: 1.0.0(type-fest@0.21.3)(webpack@5.105.4)
-      '@rslib/core':
-        specifier: ^0.20.2
-        version: 0.20.2(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(core-js@3.47.0)(typescript@5.9.3)
       '@types/react':
         specifier: ^18.2.43
         version: 18.3.28
@@ -172,13 +116,50 @@ importers:
         specifier: ^5.2.2
         version: 5.9.3
 
-  packages/shared:
-    devDependencies:
-      '@types/node':
-        specifier: ^20.19.37
-        version: 20.19.37
-      typescript:
+  apps/web:
+    dependencies:
+      '@ant-design/icons':
+        specifier: ^6.1.1
+        version: 6.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@module-federation/enhanced':
+        specifier: ^2.3.1
+        version: 2.3.1(@rspack/core@2.0.0-beta.9(@module-federation/runtime-tools@2.3.1)(@swc/helpers@0.5.20))(node-fetch@2.7.0(encoding@0.1.13))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.105.4)
+      '@module-federation/rsbuild-plugin':
+        specifier: ^2.3.1
+        version: 2.3.1(@rsbuild/core@1.7.5)(@rspack/core@2.0.0-beta.9(@module-federation/runtime-tools@2.3.1)(@swc/helpers@0.5.20))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.105.4)
+      antd:
         specifier: ^5.0.0
+        version: 5.29.3(date-fns@2.30.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
+      react-router-dom:
+        specifier: ^6.20.0
+        version: 6.30.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      shared-utils:
+        specifier: workspace:*
+        version: link:../../packages/shared-utils
+    devDependencies:
+      '@rsbuild/core':
+        specifier: 1.7.5
+        version: 1.7.5
+      '@rsbuild/plugin-react':
+        specifier: 1.0.0
+        version: 1.0.0(type-fest@0.21.3)(webpack@5.105.4)
+      '@rslib/core':
+        specifier: ^0.20.2
+        version: 0.20.2(@module-federation/runtime-tools@2.3.1)(core-js@3.47.0)(typescript@5.9.3)
+      '@types/react':
+        specifier: ^18.2.43
+        version: 18.3.28
+      '@types/react-dom':
+        specifier: ^18.2.17
+        version: 18.3.7(@types/react@18.3.28)
+      typescript:
+        specifier: ^5.2.2
         version: 5.9.3
 
   packages/shared-utils:
@@ -2988,7 +2969,7 @@ snapshots:
       core-js: 3.47.0
       jiti: 2.6.1
 
-  '@rsbuild/core@2.0.0-beta.11(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(core-js@3.47.0)':
+  '@rsbuild/core@2.0.0-beta.11(@module-federation/runtime-tools@2.3.1)(core-js@3.47.0)':
     dependencies:
       '@rspack/core': 2.0.0-beta.9(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(@swc/helpers@0.5.20)
       '@swc/helpers': 0.5.20
@@ -3020,10 +3001,10 @@ snapshots:
       lodash: 4.18.1
       postcss: 8.4.31
 
-  '@rslib/core@0.20.2(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(core-js@3.47.0)(typescript@5.9.3)':
+  '@rslib/core@0.20.2(@module-federation/runtime-tools@2.3.1)(core-js@3.47.0)(typescript@5.9.3)':
     dependencies:
-      '@rsbuild/core': 2.0.0-beta.11(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(core-js@3.47.0)
-      rsbuild-plugin-dts: 0.20.2(@rsbuild/core@2.0.0-beta.11(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(core-js@3.47.0))(typescript@5.9.3)
+      '@rsbuild/core': 2.0.0-beta.11(@module-federation/runtime-tools@2.3.1)(core-js@3.47.0)
+      rsbuild-plugin-dts: 0.20.2(@rsbuild/core@2.0.0-beta.11(@module-federation/runtime-tools@2.3.1)(core-js@3.47.0))(typescript@5.9.3)
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -4429,10 +4410,10 @@ snapshots:
       path-parse: 1.0.7
       supports-preserve-symlinks-flag: 1.0.0
 
-  rsbuild-plugin-dts@0.20.2(@rsbuild/core@2.0.0-beta.11(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(core-js@3.47.0))(typescript@5.9.3):
+  rsbuild-plugin-dts@0.20.2(@rsbuild/core@2.0.0-beta.11(@module-federation/runtime-tools@2.3.1)(core-js@3.47.0))(typescript@5.9.3):
     dependencies:
       '@ast-grep/napi': 0.37.0
-      '@rsbuild/core': 2.0.0-beta.11(@module-federation/runtime-tools@2.3.1(node-fetch@2.7.0(encoding@0.1.13)))(core-js@3.47.0)
+      '@rsbuild/core': 2.0.0-beta.11(@module-federation/runtime-tools@2.3.1)(core-js@3.47.0)
     optionalDependencies:
       typescript: 5.9.3
 

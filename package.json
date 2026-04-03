@@ -6,6 +6,7 @@
   "scripts": {
     "dev:web": "pnpm --filter web-app dev",
     "dev:gateway": "pnpm --filter gateway-service dev",
+    "dev:devops": "pnpm --filter devops-app dev",
     "dev:quality": "pnpm --filter quality-app dev"
   },
   "keywords": [

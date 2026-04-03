@@ -13,6 +13,7 @@ export default defineConfig({
       name: '$qualityApp',
       filename: 'remoteEntry.js',
       exposes: {
+        '.': './src/app.tsx',
         './data-dashboard': './src/pages/data-dashboard/index.tsx',
         './js-errors': './src/pages/js-errors/index.tsx',
         './automated-tests': './src/pages/automated-tests/index.tsx',
@@ -23,6 +24,10 @@ export default defineConfig({
           eager: false,
         },
         'react-dom': {
+          singleton: true,
+          eager: false,
+        },
+        'react-router-dom': {
           singleton: true,
           eager: false,
         },
