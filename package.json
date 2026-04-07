@@ -19,9 +19,5 @@
   ],
   "author": "AI Generated",
   "license": "ISC",
-  "packageManager": "pnpm@10.29.3",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  "packageManager": "pnpm@10.29.3"
 }

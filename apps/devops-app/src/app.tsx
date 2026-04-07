@@ -1,6 +1,6 @@
 // 使用动态导入实现异步拆包
 import { lazy, Suspense, useEffect, useState, useMemo } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, BrowserRouter, useNavigate } from 'react-router-dom';
 // 异步导入页面组件
 // const MaterialsListPage = lazy(() => import('./pages/materials-list/index'));
 import MaterialsListPage from './pages/materials-list/index';
@@ -37,5 +37,13 @@ const App: React.FC<AppProps> = ({ basename = 'devops' }) => {
     ) : null
   );
 };
+
+const AppWrapper = (props: any) => {
+  return (
+    <BrowserRouter>
+      <App {...props} />
+    </BrowserRouter>
+  );
+}
 
 export default App;

@@ -8,9 +8,10 @@ export default defineConfig({
     pluginModuleFederation({
       name: 'host',
       remotes: {
-        $qualityApp: '$qualityApp@http://localhost:9001/remoteEntry.js',
-        $devopsApp: '$devopsApp@http://localhost:9002/remoteEntry.js',
+        $qualityApp: '$qualityApp@http://localhost:9001/mf-manifest.json',
+        $devopsApp: '$devopsApp@http://localhost:9002/mf-manifest.json',
       },
+      // shared: ['react', 'react-dom', 'react-router-dom'],
       shared: {
         react: {
           singleton: true,
@@ -27,19 +28,9 @@ export default defineConfig({
       },
     }),
   ],
-  source: {
-    entry: {
-      index: './src/main.tsx',
-    },
-  },
   server: {
     port: 8000,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
-    },
+    cors: { origin: '*' },
   },
   output: {
     target: 'web',

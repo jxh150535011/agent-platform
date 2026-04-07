@@ -62,3 +62,7 @@ bun.lockb
 # Build files
 build
 output
+
+# MF Types
+@mf-types
+.mf

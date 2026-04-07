@@ -18,6 +18,7 @@ export default defineConfig({
         './js-errors': './src/pages/js-errors/index.tsx',
         './automated-tests': './src/pages/automated-tests/index.tsx',
       },
+      // shared: ['react', 'react-dom', 'react-router-dom'],
       shared: {
         react: {
           singleton: true,
@@ -34,19 +35,9 @@ export default defineConfig({
       },
     }),
   ],
-  source: {
-    entry: {
-      index: './src/main.tsx',
-    },
-  },
   server: {
     port,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
-    },
+    cors: { origin: '*' },
   },
   output: {
     target: 'web',

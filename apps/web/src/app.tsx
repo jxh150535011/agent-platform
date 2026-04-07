@@ -1,7 +1,7 @@
-import React, { Suspense, useEffect, startTransition } from 'react';
+import React, { Suspense, useEffect, startTransition, useMemo } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { Layout, Menu, Spin } from 'antd';
-import { routeConfig, flattenRoutes } from './router';
+import { menuConfig, routes } from './router';
 import { businessLogicStorage } from 'shared-utils';
 
 const { Header, Content, Sider } = Layout;
@@ -15,51 +15,31 @@ export const MicroAppContainer = ({ app }: { app: React.ReactNode }) => {
   );
 };
 
-// Get flattened routes
-const flattenedRoutes = flattenRoutes(routeConfig);
-
 function App() {
   const location = useLocation();
   const navigate = useNavigate();
 
   // Extract menu items from route config
-  const menuItems = flattenedRoutes
-    .filter(route => route.menuItem)
-    .map(route => route.menuItem);
-
-  // Extract top menu items (level 1)
-  const topMenuItems = menuItems.filter(item => !item.parent);
-
-  // Get submenu items based on current top menu
-  const getSubMenuItems = (topMenuKey: string) => {
-    return menuItems.filter(item => item.parent === topMenuKey);
-  };
-
-  // Get current top menu based on current route
-  const getCurrentTopMenu = () => {
-    if (location) {
-      const path = location.pathname;
-      for (const item of topMenuItems) {
-        if (path === item.key || path.startsWith(item.key + '/')) {
-          return item.key;
-        }
-      }
+  const subMenuItems = menuConfig.flatMap(route => route.children || []);
+  const topMenuItems = menuConfig.map(item => {
+    return {
+      ...item,
+      children: null
     }
-    return '/';
-  };
+  })
 
-  // Get current sub menu based on current route
-  const getCurrentSubMenu = () => {
-    if (location) {
-      const path = location.pathname;
-      for (const item of menuItems) {
-        if (item.parent && (path === item.key || path.startsWith(item.key + '/'))) {
-          return item.key;
-        }
-      }
-    }
-    return '';
-  };
+
+  const currentTopMenu = useMemo(() => {
+    const path = location.pathname;
+    return menuConfig.find(item => item.key === path || path.startsWith(item.key + '/'));
+  }, [location]);
+
+
+  const currentSubMenu = useMemo(() => {
+    const path = location.pathname;
+    return subMenuItems.find(item => item.parent && (path === item.key || path.startsWith(item.key + '/')));
+  }, [location]);
+
 
   // Handle top menu click
   const handleTopMenuClick = (e: any) => {
@@ -87,19 +67,19 @@ function App() {
             style={{ background: '#001529', borderBottom: 0, flex: 1 }} 
             items={topMenuItems as any}
             theme="dark"
-            selectedKeys={[getCurrentTopMenu()]}
+            selectedKeys={currentTopMenu ? [currentTopMenu.key] : []}
             onClick={handleTopMenuClick}
           />
         </div>
       </Header>
       <Layout>
-        {getSubMenuItems(getCurrentTopMenu()).length > 0 && (
+        {currentTopMenu?.children?.length && (
           <Sider width={200} style={{ background: '#f0f2f5' }}>
             <Menu 
               mode="inline" 
               style={{ height: '100%', borderRight: 0 }} 
-              items={getSubMenuItems(getCurrentTopMenu()) as any}
-              selectedKeys={getCurrentSubMenu() ? [getCurrentSubMenu()] : []}
+              items={currentTopMenu.children as any}
+              selectedKeys={currentSubMenu ? [currentSubMenu.key] : []}
               onClick={handleSubMenuClick}
             />
           </Sider>
@@ -107,7 +87,7 @@ function App() {
         <Layout style={{ padding: '24px', height: 'calc(100vh - 64px)' }}>
           <Content style={{ background: '#fff', padding: 24, margin: 0, height: '100%', overflow: 'hidden' }}>
             <Routes>
-              {flattenedRoutes.map((route, index) => (
+              {routes.map((route, index) => (
                 <Route key={index} path={route.path} element={<route.component />} />
               ))}
             </Routes>

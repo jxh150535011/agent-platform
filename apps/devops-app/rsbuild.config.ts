@@ -4,7 +4,7 @@ import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 
 // 检测启动模式：start 模式表示单独运行
 const isStartMode = process.env.NODE_ENV === 'start';
-const port = isStartMode ? 8001 : 9001;
+const port = isStartMode ? 8002 : 9002;
 
 export default defineConfig({
   plugins: [
@@ -14,37 +14,27 @@ export default defineConfig({
       filename: 'remoteEntry.js',
       exposes: {
         '.': './src/app.tsx',
-        './materials-list': './src/pages/materials-list/index.tsx',
       },
+      // shared: ['react', 'react-dom', 'react-router-dom'],
       shared: {
         react: {
           singleton: true,
-          eager: true,
+          eager: false,
         },
         'react-dom': {
           singleton: true,
-          eager: true,
+          eager: false,
         },
         'react-router-dom': {
           singleton: true,
-          eager: true,
+          eager: false,
         },
-      },
+      }
     }),
   ],
-  source: {
-    entry: {
-      index: './src/main.tsx',
-    },
-  },
   server: {
     port,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
-    },
+    cors: { origin: '*' },
   },
   output: {
     target: 'web',

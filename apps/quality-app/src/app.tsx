@@ -1,6 +1,6 @@
 // 子应用根组件
 import { useMemo, useEffect } from 'react';
-import { useLocation, useNavigate, Routes, Route } from 'react-router-dom';
+import { useNavigate, Routes, Route, BrowserRouter as Router, useLocation, Navigate } from 'react-router-dom';
 // 直接导入页面组件（子应用根组件不使用lazy，避免Suspense嵌套）
 import DataDashboard from './pages/data-dashboard/index';
 import AutomatedTests from './pages/automated-tests/index';
@@ -25,26 +25,40 @@ interface AppProps {
   basename?: string;
 }
 
-const App: React.FC<AppProps> = ({ basename = 'quality' }) => {
-  const location = useLocation();
-  const navigate = useNavigate();
+const App: React.FC<AppProps> = (props: any) => {
+  const basename = props.basename || 'quality';
+  // const location = useLocation();
+  // const navigate = useNavigate();
 
-  const PageComponent = useMemo(() => {
-    const route = routes.find(p => location.pathname.startsWith(`/${basename}${p.path}`));
-    return route?.component;
-  }, [location.pathname]);
+  // const PageComponent = useMemo(() => {
+  //   const route = routes.find(p => location.pathname?.startsWith(`/${basename}${p.path}`));
+  //   return route?.component;
+  // }, [location.pathname]);
 
-  useEffect(() => {
-    if (!PageComponent) {
-      navigate(`/${basename}${routes[0].path}`);
-    }
-  }, [PageComponent]);
+  // useEffect(() => {
+  //   if (!PageComponent) {
+  //     navigate(`/${basename}${routes[0].path}`);
+  //   }
+  // }, [PageComponent]);
 
   return (
-    PageComponent ? (
-      <PageComponent  />
-    ) : null
+    <Routes>
+      <Route path={`/`} element={<Navigate to={`/${basename}${routes[0].path}`} replace />} />
+      {routes.map((route, index) => (
+        <Route key={index} path={route.path} element={<route.component />} />
+      ))}
+    </Routes>
   );
 };
+
+
+// const AppWrapper = (props: any) => {
+//   const basename = props.basename || 'quality';
+//   return (
+//     <Router basename={basename}>
+//       <App {...props} />
+//     </Router>
+//   );
+// }
 
 export default App;
