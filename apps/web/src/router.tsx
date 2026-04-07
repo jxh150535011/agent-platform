@@ -3,11 +3,11 @@ import { HomeOutlined, DashboardOutlined, CodeOutlined } from '@ant-design/icons
 import { Suspense } from 'react';
 
 // Micro app imports - 使用动态导入，只有当路由匹配时才加载
-// const QualityApp = lazy(() => import('$qualityApp'));
+const QualityApp = lazy(() => import('$qualityApp'));
 // const DevopsApp = lazy(() => import('$devopsApp'));
 import HomePage from './pages/home/index';
 import DevopsApp from '$devopsApp';
-import QualityApp from '$qualityApp';
+// import QualityApp from '$qualityApp';
 
 // Route configuration
 const menuConfig = [
@@ -70,7 +70,13 @@ const routes = [
   },
   {
     path: '/quality/*',
-    component: QualityApp,
+    component: () => {
+      return (
+        <Suspense fallback={<div>Loading ...</div>}>
+          <QualityApp />
+        </Suspense>
+      );
+    },
   },
   {
     path: '/devops/*',
